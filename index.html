@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dulce Antojo · Postres artesanales</title>
+<meta name="description" content="Pasteles, galletas y postres hechos a mano. Pide por WhatsApp o paga con tarjeta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--berry:#8c1d40;--berry-d:#6b1230;--blush:#ffe3ea;--pist:#a9c98a;--cocoa:#34201b;--bg:#fff8f6;--card:#fff;--line:#f0d5dc;--ok:#1f9d55}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--cocoa);line-height:1.55}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.1}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-family:'Fraunces',serif;font-weight:800;font-size:1.4rem;color:var(--berry);text-decoration:none}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--berry)}
+.cart-btn{background:var(--berry);color:#fff;padding:9px 16px;border-radius:99px;font-weight:700}
+.cart-btn:hover{background:var(--berry-d)}
+.burger{display:none;background:none;font-size:1.6rem}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:56px 0}
+.hero h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:800;color:var(--berry)}
+.hero p{margin:16px 0 26px;font-size:1.1rem;max-width:44ch}
+.hero-art{background:var(--blush);border-radius:50% 50% 24px 24px;aspect-ratio:1;display:grid;place-items:center;font-size:7rem;border:3px solid var(--pist)}
+.btn{display:inline-block;background:var(--berry);color:#fff;padding:13px 24px;border-radius:12px;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--berry-d)}
+.btn.wa{background:var(--ok)}
+.btn.ghost{background:transparent;color:var(--berry);border:2px solid var(--berry)}
+section{padding:40px 0}
+h2{font-size:2rem;margin-bottom:6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
+.chip{background:#fff;border:2px solid var(--line);padding:8px 16px;border-radius:99px;font-weight:500}
+.chip.on{background:var(--cocoa);color:#fff;border-color:var(--cocoa)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:4/3;background:var(--blush);display:grid;place-items:center;font-size:4rem;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{font-size:1.2rem}
+.body p{font-size:.92rem;opacity:.8;flex:1}
+.price{font-weight:700;font-size:1.15rem;color:var(--berry)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts button{padding:10px 6px;border-radius:10px;font-weight:700;font-size:.9rem}
+.add{background:var(--cocoa);color:#fff}
+.add:hover{background:#000}
+.ask{background:var(--ok);color:#fff}
+.ask:hover{filter:brightness(.9)}
+.about{background:var(--blush);border-radius:20px;padding:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.about h3{font-size:1.2rem;margin-bottom:4px}
+form.contact{display:grid;gap:10px;max-width:480px;margin-top:16px}
+input,textarea{font:inherit;padding:11px 12px;border:2px solid var(--line);border-radius:10px;width:100%;background:#fff}
+footer{text-align:center;padding:30px 20px;border-top:1px solid var(--line);font-size:.9rem;opacity:.8}
+/* carrito */
+.overlay{position:fixed;inset:0;background:#0006;opacity:0;pointer-events:none;transition:.25s;z-index:30}
+.overlay.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:40;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+aside.on{transform:none}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.ch button{background:none;font-size:1.5rem}
+#items{flex:1;overflow:auto;padding:12px 18px}
+.row{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .mini{width:52px;height:52px;border-radius:10px;background:var(--blush);display:grid;place-items:center;font-size:1.6rem;overflow:hidden}
+.row .mini img{width:100%;height:100%;object-fit:cover}
+.qty{display:flex;align-items:center;gap:6px;margin-top:4px}
+.qty button{width:26px;height:26px;border-radius:7px;background:var(--blush);font-weight:700}
+.del{background:none;color:var(--berry);font-size:.8rem;text-decoration:underline}
+.empty{text-align:center;padding:40px 10px;opacity:.7}
+.cf{padding:16px 18px;border-top:1px solid var(--line);display:grid;gap:8px}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.2rem}
+.cf button{padding:13px;border-radius:12px;font-weight:700;color:#fff}
+.pay{background:var(--berry)}
+.go{background:var(--ok)}
+.clear{background:none!important;color:var(--cocoa)!important;font-weight:500!important;text-decoration:underline}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:var(--cocoa);color:#fff;padding:12px 20px;border-radius:99px;z-index:50;transition:.3s}
+.toast.on{transform:translate(-50%,0)}
+.fab{position:fixed;right:18px;bottom:18px;background:var(--ok);color:#fff;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;text-decoration:none;z-index:15;box-shadow:0 4px 14px #0003}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;padding:30px 0}.hero-art{max-width:260px;margin:auto;order:-1}
+ .about{grid-template-columns:1fr}
+ .burger{display:block}
+ nav{position:absolute;top:64px;left:0;right:0;background:var(--bg);flex-direction:column;padding:16px;border-bottom:1px solid var(--line);display:none}
+ nav.on{display:flex}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#inicio">Dulce Antojo</a>
+  <button class="burger" id="burger" aria-label="Abrir menú">☰</button>
+  <nav id="menu">
+   <a href="#menu-postres">Postres</a>
+   <a href="#nosotros">Nosotros</a>
+   <a href="#contacto">Contacto</a>
+   <button class="cart-btn" id="openCart">🛒 Carrito (<span id="count">0</span>)</button>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="hero" id="inicio">
+  <div>
+   <h1>Postres hechos a mano, listos para tu mesa</h1>
+   <p>Pasteles, galletas y vasitos preparados cada día. Pide por WhatsApp o paga con tarjeta.</p>
+   <a class="btn" href="#menu-postres">Ver postres</a>
+   <button class="btn ghost" id="heroWa">Escríbenos</button>
+  </div>
+  <div class="hero-art" aria-hidden="true">🍰</div>
+ </div>
+
+ <section id="menu-postres">
+  <h2>Nuestros postres</h2>
+  <p>Elige uno, agrégalo al carrito o pídelo directo por WhatsApp.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+ </section>
+
+ <section id="nosotros">
+  <div class="about">
+   <div><h3>Ingredientes reales</h3><p>Mantequilla, chocolate y fruta de verdad. Sin mezclas industriales.</p></div>
+   <div><h3>Hecho al día</h3><p>Horneamos por pedido. Avísanos con 24 horas de anticipación.</p></div>
+   <div><h3>Entrega local</h3><p>Entregamos en tu zona o puedes recoger con nosotros.</p></div>
+  </div>
+ </section>
+
+ <section id="contacto">
+  <h2>¿Un pedido especial?</h2>
+  <p>Cuéntanos qué necesitas (cumpleaños, boda, evento) y te respondemos por WhatsApp.</p>
+  <form class="contact" id="contactForm">
+   <input id="cName" placeholder="Tu nombre" required>
+   <textarea id="cMsg" rows="4" placeholder="Cuéntanos qué postre quieres, para cuántas personas y la fecha" required></textarea>
+   <button class="btn wa" type="submit">Enviar por WhatsApp</button>
+  </form>
+ </section>
+</main>
+
+<footer>© <span id="year"></span> Dulce Antojo · Hecho con cariño</footer>
+
+<a class="fab" id="fab" aria-label="WhatsApp" href="#">💬</a>
+
+<div class="overlay" id="overlay"></div>
+<aside id="cart" aria-label="Carrito">
+ <div class="ch"><h3>Tu pedido</h3><button id="closeCart" aria-label="Cerrar">✕</button></div>
+ <div id="items"></div>
+ <div class="cf">
+  <input id="custName" placeholder="Tu nombre">
+  <input id="custAddr" placeholder="Dirección o 'paso a recoger'">
+  <div class="total"><span>Total</span><span id="total">$0</span></div>
+  <button class="go" id="sendWa">Pedir por WhatsApp</button>
+  <button class="pay" id="payCard">💳 Pagar con tarjeta</button>
+  <button class="clear" id="clearCart">Vaciar carrito</button>
+ </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN: cambia SOLO esta parte
+   ============================================================ */
+const CONFIG = {
+  negocio: "Dulce Antojo",
+  whatsapp: "527710000000",   // Tu número: código de país + número, sin + ni espacios (México = 52)
+  moneda: "$",
+  // Pega aquí tu link de pago de Stripe o Mercado Pago (ver explicación). Si lo dejas vacío, el botón avisa que falta configurarlo.
+  linkPagoTarjeta: ""
+};
+
+/* Productos: agrega, quita o edita. 'img' es la foto en la carpeta img/ (si no existe, se muestra el emoji).
+   'pago' (opcional): link de pago propio de ese producto. */
+const PRODUCTOS = [
+  {id:1, nombre:"Pastel de chocolate", cat:"Pasteles", precio:350, emoji:"🍫", img:"img/pastel-chocolate.jpg", desc:"Tres capas de bizcocho húmedo con ganache.", pago:""},
+  {id:2, nombre:"Cheesecake de fresa", cat:"Pasteles", precio:320, emoji:"🍓", img:"img/cheesecake-fresa.jpg", desc:"Base de galleta y mermelada casera.", pago:""},
+  {id:3, nombre:"Pay de limón", cat:"Pasteles", precio:280, emoji:"🍋", img:"img/pay-limon.jpg", desc:"Cremoso, fresco y con merengue.", pago:""},
+  {id:4, nombre:"Galletas con chispas (6 pzas)", cat:"Galletas", precio:120, emoji:"🍪", img:"img/galletas.jpg", desc:"Crujientes por fuera, suaves por dentro.", pago:""},
+  {id:5, nombre:"Brownies (4 pzas)", cat:"Galletas", precio:140, emoji:"🧁", img:"img/brownies.jpg", desc:"Intensos, con nuez opcional.", pago:""},
+  {id:6, nombre:"Vasito de tres leches", cat:"Vasitos", precio:55, emoji:"🥛", img:"img/tres-leches.jpg", desc:"Individual, ideal para regalar.", pago:""},
+  {id:7, nombre:"Vasito de fresas con crema", cat:"Vasitos", precio:50, emoji:"🍨", img:"img/fresas-crema.jpg", desc:"Fruta fresca y crema batida.", pago:""},
+  {id:8, nombre:"Donas glaseadas (3 pzas)", cat:"Galletas", precio:90, emoji:"🍩", img:"img/donas.jpg", desc:"Esponjosas, con glaseado de colores.", pago:""}
+];
+
+/* ============================================================
+   CÓDIGO (no necesitas tocarlo)
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const money = n => CONFIG.moneda + n.toLocaleString("es-MX");
+let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+let filtro = "Todos";
+
+/* URL absoluta de la imagen: WhatsApp la usa para mostrar la vista previa */
+const imgUrl = p => new URL(p.img, location.href).href;
+
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast.id); toast.id = setTimeout(()=>t.classList.remove("on"), 2200);
+}
+function waLink(texto){ return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`; }
+function save(){ localStorage.setItem("cart", JSON.stringify(cart)); }
+
+/* ---- Catálogo ---- */
+function thumb(p){
+  return `<img src="${p.img}" alt="${p.nombre}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${p.emoji}'))">`;
+}
+function renderFilters(){
+  const cats = ["Todos", ...new Set(PRODUCTOS.map(p=>p.cat))];
+  $("#filters").innerHTML = cats.map(c=>`<button class="chip ${c===filtro?'on':''}" data-cat="${c}">${c}</button>`).join("");
+}
+function renderGrid(){
+  const list = PRODUCTOS.filter(p => filtro==="Todos" || p.cat===filtro);
+  $("#grid").innerHTML = list.map(p=>`
+   <article class="card">
+    <div class="thumb">${thumb(p)}</div>
+    <div class="body">
+     <h3>${p.nombre}</h3><p>${p.desc}</p>
+     <div class="price">${money(p.precio)}</div>
+     <div class="acts">
+      <button class="add" data-add="${p.id}">Agregar</button>
+      <button class="ask" data-ask="${p.id}">WhatsApp</button>
+     </div>
+    </div>
+   </article>`).join("");
+}
+
+/* ---- Carrito ---- */
+function total(){ return cart.reduce((s,i)=>s+i.precio*i.qty,0); }
+function renderCart(){
+  $("#count").textContent = cart.reduce((s,i)=>s+i.qty,0);
+  $("#total").textContent = money(total());
+  $("#items").innerHTML = cart.length ? cart.map(i=>`
+   <div class="row">
+    <div class="mini">${thumb(i)}</div>
+    <div><strong>${i.nombre}</strong>
+     <div class="qty"><button data-dec="${i.id}" aria-label="Quitar uno">−</button><span>${i.qty}</span><button data-inc="${i.id}" aria-label="Agregar uno">+</button>
+     <button class="del" data-del="${i.id}">Quitar</button></div></div>
+    <strong>${money(i.precio*i.qty)}</strong>
+   </div>`).join("") : `<div class="empty">Tu carrito está vacío.<br>Agrega un postre para empezar.</div>`;
+  save();
+}
+function add(id){
+  const p = PRODUCTOS.find(x=>x.id===id), f = cart.find(x=>x.id===id);
+  f ? f.qty++ : cart.push({...p, qty:1});
+  renderCart(); toast(`${p.nombre} agregado`);
+}
+function changeQty(id, d){
+  const i = cart.find(x=>x.id===id); if(!i) return;
+  i.qty += d; if(i.qty<=0) cart = cart.filter(x=>x.id!==id);
+  renderCart();
+}
+function openCart(o=true){ $("#cart").classList.toggle("on",o); $("#overlay").classList.toggle("on",o); }
+
+/* ---- WhatsApp: producto individual (con imagen) ---- */
+function pedirProducto(id){
+  const p = PRODUCTOS.find(x=>x.id===id);
+  const msg = `Hola ${CONFIG.negocio}, quiero pedir este postre:\n\n` +
+    `*${p.nombre}*\nPrecio: ${money(p.precio)}\nFoto: ${imgUrl(p)}\n\n¿Está disponible?`;
+  window.open(waLink(msg), "_blank");
+}
+
+/* ---- WhatsApp: pedido completo del carrito ---- */
+function mensajePedido(){
+  const nombre = $("#custName").value.trim(), dir = $("#custAddr").value.trim();
+  let m = `Hola ${CONFIG.negocio}, quiero hacer este pedido:\n\n`;
+  cart.forEach(i => { m += `• ${i.qty} x *${i.nombre}* (${money(i.precio*i.qty)})\n  Foto: ${imgUrl(i)}\n`; });
+  m += `\n*Total: ${money(total())}*`;
+  if(nombre) m += `\nNombre: ${nombre}`;
+  if(dir) m += `\nEntrega: ${dir}`;
+  return m;
+}
+function enviarPedido(){
+  if(!cart.length) return toast("Agrega un postre primero");
+  window.open(waLink(mensajePedido()), "_blank");
+}
+
+/* ---- Pago con tarjeta ---- */
+function pagarTarjeta(){
+  if(!cart.length) return toast("Agrega un postre primero");
+  /* Si solo hay 1 producto y tiene link propio, se usa ese; si no, el link general */
+  const unico = cart.length===1 && cart[0].qty===1 && cart[0].pago;
+  const link = unico || CONFIG.linkPagoTarjeta;
+  if(!link){
+    alert("Falta configurar el link de pago con tarjeta.\nPega tu link de Stripe o Mercado Pago en CONFIG.linkPagoTarjeta.");
+    return;
+  }
+  /* Avisamos por WhatsApp el pedido para que sepas qué compró y luego abrimos el pago */
+  localStorage.setItem("pedidoPendiente", mensajePedido());
+  window.open(link, "_blank");
+  toast("Después de pagar, envíanos tu pedido por WhatsApp");
+}
+
+/* ---- Eventos ---- */
+document.addEventListener("click", e=>{
+  const t = e.target.closest("[data-add],[data-ask],[data-inc],[data-dec],[data-del],[data-cat]");
+  if(!t) return;
+  const d = t.dataset;
+  if(d.add) add(+d.add);
+  if(d.ask) pedirProducto(+d.ask);
+  if(d.inc) changeQty(+d.inc, 1);
+  if(d.dec) changeQty(+d.dec, -1);
+  if(d.del){ cart = cart.filter(x=>x.id!==+d.del); renderCart(); }
+  if(d.cat){ filtro = d.cat; renderFilters(); renderGrid(); }
+});
+$("#openCart").onclick = ()=>{ openCart(true); $("#menu").classList.remove("on"); };
+$("#closeCart").onclick = $("#overlay").onclick = ()=>openCart(false);
+$("#sendWa").onclick = enviarPedido;
+$("#payCard").onclick = pagarTarjeta;
+$("#clearCart").onclick = ()=>{ cart=[]; renderCart(); toast("Carrito vaciado"); };
+$("#burger").onclick = ()=>$("#menu").classList.toggle("on");
+$("#menu").addEventListener("click", e=>{ if(e.target.tagName==="A") $("#menu").classList.remove("on"); });
+$("#heroWa").onclick = ()=>window.open(waLink(`Hola ${CONFIG.negocio}, quiero información de sus postres.`),"_blank");
+$("#fab").href = waLink(`Hola ${CONFIG.negocio}, quiero información de sus postres.`);
+$("#fab").target = "_blank";
+$("#contactForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  window.open(waLink(`Hola, soy ${$("#cName").value}.\n${$("#cMsg").value}`),"_blank");
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") openCart(false); });
+
+$("#year").textContent = new Date().getFullYear();
+renderFilters(); renderGrid(); renderCart();
+</script>
+</body>
+</html>
